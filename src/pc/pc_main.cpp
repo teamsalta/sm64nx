@@ -123,7 +123,7 @@ void main_func(void)
 {
 	sm64::log("initializing app\n");
 
-#ifndef BUILD_NSO
+#if !defined(BUILD_NSO) && !defined(__SWITCH__) // Switch: assets come from the mounted romfs:/, not a romfs folder next to the app
 	if(!verifyIntegrity())
 	{
 		return;
